@@ -3,12 +3,13 @@
 ===================================================== */
 
 const SUJOY_EMAILS = [
-    "newton@sujoy.in",
-    "heisenberg@sujoy.in",
-    "planck@sujoy.in",
-    "pauling@sujoy.in",
-    "curie@sujoy.in",
-    "raman@sujoy.in",
+    "torque@sujoy.in",
+    "ion@sujoy.in",
+    "atom@sujoy.in",
+    "pH@sujoy.in",
+    "mole@sujoy.in",
+    "resistance@sujoy.in",
+    "wave@sujoy.in",
     "proton@sujoy.in",
     "helium@sujoy.in"
 ];
