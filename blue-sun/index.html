@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="robots" content="noindex">
+<title>Contact · SUJOY</title>
+<style>
+  :root{
+    --bg:#07070f;
+    --text:#eef0ff;
+    --muted:#9599bd;
+    --violet:#6d4aff;
+    --pink:#ff4d9d;
+    --cyan:#22e0ff;
+    --green:#25d366;
+    --amber:#ffb020;
+    --card:rgba(255,255,255,.045);
+    --border:rgba(255,255,255,.10);
+    --radius:24px;
+  }
+
+  *{box-sizing:border-box;margin:0;padding:0}
+
+  html,body{height:100%}
+
+  body{
+    font-family:"Inter",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
+    background:var(--bg);
+    color:var(--text);
+    min-height:100dvh;
+    overflow-x:hidden;
+    -webkit-font-smoothing:antialiased;
+  }
+
+  /* ---------- animated background ---------- */
+  .orb{
+    position:fixed;
+    border-radius:50%;
+    filter:blur(90px);
+    opacity:.55;
+    pointer-events:none;
+    z-index:0;
+    will-change:transform;
+  }
+  .orb.a{width:52vw;height:52vw;background:var(--violet);top:-18vw;left:-12vw;animation:drift1 18s ease-in-out infinite}
+  .orb.b{width:44vw;height:44vw;background:var(--pink);bottom:-16vw;right:-10vw;animation:drift2 22s ease-in-out infinite}
+  .orb.c{width:36vw;height:36vw;background:var(--cyan);top:35%;left:45%;opacity:.35;animation:drift3 26s ease-in-out infinite}
+
+  @keyframes drift1{50%{transform:translate3d(8vw,6vw,0) scale(1.15)}}
+  @keyframes drift2{50%{transform:translate3d(-9vw,-7vw,0) scale(1.1)}}
+  @keyframes drift3{33%{transform:translate3d(-10vw,8vw,0)}66%{transform:translate3d(6vw,-9vw,0)}}
+
+  .grain{
+    position:fixed;inset:0;z-index:1;pointer-events:none;opacity:.35;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)' opacity='.55'/%3E%3C/svg%3E");
+    mix-blend-mode:overlay;
+  }
+
+  /* ---------- header ---------- */
+  header{
+    position:sticky;top:0;z-index:20;
+    display:flex;align-items:center;justify-content:space-between;
+    padding:16px clamp(18px,4vw,44px);
+    backdrop-filter:blur(16px);
+    -webkit-backdrop-filter:blur(16px);
+    background:rgba(7,7,15,.55);
+    border-bottom:1px solid var(--border);
+  }
+
+  .brand{
+    display:flex;align-items:center;gap:10px;
+    text-decoration:none;color:var(--text);
+    font-weight:800;font-size:clamp(20px,3.4vw,27px);
+    letter-spacing:.22em;
+    background:linear-gradient(100deg,#fff 0%,var(--violet) 40%,var(--pink) 70%,var(--cyan) 100%);
+    -webkit-background-clip:text;background-clip:text;
+    -webkit-text-fill-color:transparent;
+    transition:filter .3s ease;
+  }
+  .brand:hover{filter:brightness(1.25)}
+  .brand .spark{
+    width:9px;height:9px;border-radius:50%;
+    background:var(--cyan);
+    box-shadow:0 0 14px 3px var(--cyan);
+    animation:pulse 2.2s ease-in-out infinite;
+  }
+  @keyframes pulse{50%{transform:scale(1.5);opacity:.55}}
+
+  .home{
+    display:grid;place-items:center;
+    width:46px;height:46px;border-radius:14px;
+    font-size:22px;line-height:1;
+    text-decoration:none;
+    background:var(--card);
+    border:1px solid var(--border);
+    transition:transform .25s cubic-bezier(.34,1.56,.64,1), background .25s, box-shadow .25s;
+  }
+  .home:hover{
+    transform:translateY(-3px) scale(1.06);
+    background:rgba(109,74,255,.22);
+    box-shadow:0 10px 26px -8px var(--violet);
+  }
+  .home:active{transform:translateY(0) scale(.96)}
+
+  /* ---------- layout ---------- */
+  main{
+    position:relative;z-index:5;
+    max-width:1060px;margin:0 auto;
+    padding:clamp(38px,7vw,80px) clamp(16px,4vw,36px) 90px;
+  }
+
+  .hero{text-align:center;margin-bottom:clamp(34px,6vw,58px)}
+  .hero h1{
+    font-size:clamp(34px,7.5vw,64px);
+    line-height:1.03;letter-spacing:-.03em;font-weight:800;
+    margin-bottom:14px;
+  }
+  .hero h1 em{
+    font-style:normal;
+    background:linear-gradient(100deg,var(--violet),var(--pink) 50%,var(--cyan));
+    -webkit-background-clip:text;background-clip:text;
+    -webkit-text-fill-color:transparent;
+  }
+  .hero p{color:var(--muted);font-size:clamp(14px,2.1vw,17px);max-width:46ch;margin:0 auto}
+
+  .grid{
+    display:grid;
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    gap:clamp(14px,2.2vw,22px);
+  }
+
+  /* ---------- card ---------- */
+  .card{
+    position:relative;
+    padding:clamp(18px,2.6vw,26px);
+    border-radius:var(--radius);
+    background:var(--card);
+    border:1px solid var(--border);
+    backdrop-filter:blur(10px);
+    -webkit-backdrop-filter:blur(10px);
+    overflow:hidden;
+    display:flex;flex-direction:column;gap:6px;
+    transition:transform .35s cubic-bezier(.22,1,.36,1), border-color .35s, box-shadow .35s;
+    opacity:0;
+    animation:rise .7s cubic-bezier(.22,1,.36,1) forwards;
+  }
+  @keyframes rise{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:translateY(0)}}
+
+  .card:nth-child(1){animation-delay:.05s}
+  .card:nth-child(2){animation-delay:.12s}
+  .card:nth-child(3){animation-delay:.19s}
+  .card:nth-child(4){animation-delay:.26s}
+  .card:nth-child(5){animation-delay:.33s}
+
+  /* accent glow that follows the accent colour */
+  .card::before{
+    content:"";position:absolute;inset:-1px;border-radius:inherit;padding:1px;
+    background:linear-gradient(140deg,var(--accent,var(--violet)),transparent 45%,transparent 60%,var(--accent,var(--violet)));
+    -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);
+    -webkit-mask-composite:xor;mask-composite:exclude;
+    opacity:0;transition:opacity .35s ease;
+  }
+  .card::after{
+    content:"";position:absolute;width:180px;height:180px;border-radius:50%;
+    background:var(--accent,var(--violet));
+    filter:blur(70px);opacity:0;
+    top:-70px;right:-60px;
+    transition:opacity .4s ease;
+  }
+  .card:hover{
+    transform:translateY(-7px);
+    box-shadow:0 26px 50px -24px var(--accent,var(--violet));
+  }
+  .card:hover::before{opacity:.9}
+  .card:hover::after{opacity:.28}
+
+  .card-head{display:flex;align-items:center;gap:11px;position:relative;z-index:2}
+  .icon{
+    display:grid;place-items:center;
+    width:44px;height:44px;flex:none;
+    border-radius:14px;font-size:20px;
+    background:color-mix(in srgb,var(--accent,var(--violet)) 22%, transparent);
+    border:1px solid color-mix(in srgb,var(--accent,var(--violet)) 45%, transparent);
+  }
+  .label{
+    font-size:11.5px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;
+    color:var(--muted);
+  }
+
+  .value{
+    position:relative;z-index:2;
+    margin-top:8px;
+    font-size:clamp(15px,2.4vw,18.5px);
+    font-weight:600;
+    letter-spacing:-.01em;
+    word-break:break-word;
+    text-decoration:none;color:var(--text);
+    transition:color .25s;
+  }
+  a.value:hover{color:var(--accent,var(--violet))}
+
+  .actions{
+    position:relative;z-index:2;
+    display:flex;gap:9px;flex-wrap:wrap;
+    margin-top:16px;
+  }
+
+  .btn{
+    font:inherit;font-size:13.5px;font-weight:600;
+    padding:10px 16px;border-radius:12px;
+    border:1px solid var(--border);
+    background:rgba(255,255,255,.06);
+    color:var(--text);
+    text-decoration:none;
+    cursor:pointer;
+    display:inline-flex;align-items:center;gap:7px;
+    transition:background .22s, transform .22s, border-color .22s, box-shadow .22s;
+  }
+  .btn:hover{
+    background:rgba(255,255,255,.13);
+    transform:translateY(-2px);
+    border-color:color-mix(in srgb,var(--accent,var(--violet)) 55%, transparent);
+  }
+  .btn:active{transform:translateY(0) scale(.97)}
+
+  .btn.primary{
+    background:var(--accent,var(--violet));
+    border-color:transparent;
+    color:#fff;
+  }
+  .btn.primary:hover{
+    box-shadow:0 12px 28px -10px var(--accent,var(--violet));
+    filter:brightness(1.1);
+  }
+
+  /* ---------- featured WhatsApp card ---------- */
+  .card.featured{
+    grid-column:1 / -1;
+    --accent:var(--green);
+    background:
+      linear-gradient(135deg, rgba(37,211,102,.20), rgba(37,211,102,.05));
+    border-color:rgba(37,211,102,.35);
+  }
+  .card.featured .value{font-size:clamp(18px,3.4vw,24px)}
+  .card.featured .icon{
+    width:54px;height:54px;font-size:26px;
+    background:rgba(37,211,102,.22);
+    border-color:rgba(37,211,102,.5);
+  }
+
+  /* ---------- toast ---------- */
+  #toast{
+    position:fixed;left:50%;bottom:32px;z-index:60;
+    transform:translate(-50%,140%);
+    padding:13px 22px;border-radius:14px;
+    background:rgba(20,20,34,.92);
+    border:1px solid var(--border);
+    backdrop-filter:blur(12px);
+    font-size:14px;font-weight:600;
+    box-shadow:0 18px 40px -14px #000;
+    transition:transform .38s cubic-bezier(.22,1,.36,1), opacity .38s;
+    opacity:0;
+    pointer-events:none;
+  }
+  #toast.show{transform:translate(-50%,0);opacity:1}
+
+  :focus-visible{
+    outline:2px solid var(--cyan);
+    outline-offset:3px;
+    border-radius:8px;
+  }
+
+  @media (max-width:640px){
+    .grid{grid-template-columns:1fr}
+    .brand{letter-spacing:.16em}
+  }
+
+  @media (prefers-reduced-motion:reduce){
+    *,*::before,*::after{animation:none!important;transition:none!important}
+    .card{opacity:1;transform:none}
+  }
+</style>
+</head>
+<body>
+
+  <div class="orb a"></div>
+  <div class="orb b"></div>
+  <div class="orb c"></div>
+  <div class="grain"></div>
+
+  <header>
+    <a href="#" class="brand"><span class="spark"></span>SUJOY.in</a>
+    <a href="https://sujoy.me" class="home" aria-label="Home" title="Home">🏠</a>
+  </header>
+
+  <main id="home">
+    <section class="hero">
+      <h1>Let's <em>connect.</em></h1>
+      <p>Pick whichever channel suits you best — I usually reply within a few hours.</p>
+    </section>
+
+    <section class="grid">
+
+      <!-- WhatsApp (featured, opens the app) -->
+      <article class="card featured">
+        <div class="card-head">
+          <span class="icon">💬</span>
+          <span class="label">WhatsApp — tap to open the app</span>
+        </div>
+        <a class="value" href="https://wa.me/+917596904777?text=Hi%20Sujoy" target="_blank" rel="noopener">
+          +91 75969 04777
+        </a>
+        <div class="actions">
+          <a class="btn primary" href="https://wa.me/+917596904777?text=Hi%20Sujoy" target="_blank" rel="noopener">
+            Open WhatsApp ↗
+          </a>
+          <button class="btn" data-copy="+917596904777">Copy number</button>
+        </div>
+      </article>
+
+      <!-- Primary email -->
+      <article class="card" style="--accent:#6d4aff">
+        <div class="card-head">
+          <span class="icon">📧</span>
+          <span class="label">Primary Email</span>
+        </div>
+        <a class="value" href="mailto:sujoy@sujoy.me">sujoy@sujoy.me</a>
+        <div class="actions">
+          <button class="btn primary" data-copy="sujoy@sujoy.me">Copy</button>
+          <a class="btn" href="mailto:sujoy@sujoy.me">Mail ↗</a>
+        </div>
+      </article>
+
+      <!-- Telegram -->
+      <article class="card" style="--accent:#29b6f6">
+        <div class="card-head">
+          <span class="icon">✈️</span>
+          <span class="label">Telegram</span>
+        </div>
+        <a class="value" href="https://telegram.me/theSujoySarkar" target="_blank" rel="noopener">@theSujoySarkar</a>
+        <div class="actions">
+          <button class="btn primary" data-copy="@theSujoySarkar">Copy</button>
+          <a class="btn" href="https://telegram.me/theSujoySarkar" target="_blank" rel="noopener">Chat ↗</a>
+        </div>
+      </article>
+
+      <!-- Secondary email -->
+      <article class="card" style="--accent:#ff4d9d">
+        <div class="card-head">
+          <span class="icon">✉️</span>
+          <span class="label">Secondary Email</span>
+        </div>
+        <a class="value" href="mailto:sujoy@sujoy.in">sujoy@sujoy.in</a>
+        <div class="actions">
+          <button class="btn primary" data-copy="sujoy@sujoy.in">Copy</button>
+          <a class="btn" href="mailto:sujoy@sujoy.in">Mail ↗</a>
+        </div>
+      </article>
+
+      <!-- Mobile -->
+      <article class="card" style="--accent:#22e0ff">
+        <div class="card-head">
+          <span class="icon">📱</span>
+          <span class="label">Mobile</span>
+        </div>
+        <a class="value" href="tel:+917596904777">+917596904777</a>
+        <div class="actions">
+          <button class="btn primary" data-copy="+917596904777">Copy</button>
+          <a class="btn" href="tel:+917596904777">Call ↗</a>
+        </div>
+      </article>
+
+    </section>
+  </main>
+
+  <div id="toast" role="status" aria-live="polite">Copied!</div>
+
+  <script>
+    const toast = document.getElementById('toast');
+    let timer;
+
+    async function copyText(text){
+      try{
+        if (navigator.clipboard && window.isSecureContext){
+          await navigator.clipboard.writeText(text);
+        } else {
+          const ta = document.createElement('textarea');
+          ta.value = text;
+          ta.setAttribute('readonly','');
+          ta.style.position = 'fixed';
+          ta.style.opacity = '0';
+          document.body.appendChild(ta);
+          ta.select();
+          document.execCommand('copy');
+          ta.remove();
+        }
+        showToast('Copied: ' + text);
+      }catch(err){
+        showToast('Could not copy — please copy manually');
+      }
+    }
+
+    function showToast(msg){
+      toast.textContent = msg;
+      toast.classList.add('show');
+      clearTimeout(timer);
+      timer = setTimeout(() => toast.classList.remove('show'), 1900);
+    }
+
+    document.querySelectorAll('[data-copy]').forEach(btn => {
+      btn.addEventListener('click', () => copyText(btn.dataset.copy));
+    });
+
+    /* Subtle parallax on the background orbs — skipped for reduced motion */
+    if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches){
+      const orbs = document.querySelectorAll('.orb');
+      window.addEventListener('pointermove', e => {
+        const x = (e.clientX / window.innerWidth - .5);
+        const y = (e.clientY / window.innerHeight - .5);
+        orbs.forEach((orb, i) => {
+          const depth = (i + 1) * 14;
+          orb.style.transform = `translate3d(${x * depth}px, ${y * depth}px, 0)`;
+        });
+      }, { passive: true });
+    }
+  </script>
+</body>
+</html>
